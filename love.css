@@ -42,6 +42,14 @@ button:hover{transform:scale(1.05)}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--rose)}
 
+#nameInput{
+  display:block;width:100%;box-sizing:border-box;margin:0 auto 16px;
+  padding:13px 18px;font:inherit;font-size:18px;text-align:center;
+  border:2px solid var(--rose);border-radius:999px;
+  background:transparent;color:var(--ink);
+}
+#nameInput:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
 .meter{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin:14px 0 6px}
 .meter i{display:block;height:100%;width:0;background:var(--rose);transition:width .25s}
 
