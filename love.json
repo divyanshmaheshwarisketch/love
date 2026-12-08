@@ -1,32 +1,46 @@
 {
-  "herName": "Her Name",
   "yourName": "Your Name",
   "heartsToWin": 10,
-  "intro": "I made a tiny game just for you. It takes one minute. Ready?",
-  "catchTitle": "Catch 10 hearts",
+  "intro": "I made a tiny game just for you. Thoda funny, thoda filmy, bas ek minute lagega. Pehle apna naam likho!",
+  "catchTitle": "Catch 10 hearts to unlock a surprise 💘",
   "quiz": [
     {
-      "q": "What is the best way to spend a day with me?",
-      "options": ["Long walk and chai", "Movie and snacks", "Doing nothing, just talking"],
-      "reply": "Perfect. I would pick all three."
+      "q": "{name}, if I were a snack, which one would I be?",
+      "options": ["Maggi: simple but I love it", "Pani puri: a little crazy", "Chocolate: sweet, obviously 😏"],
+      "reply": "Great choice. And you would be the extra masala that makes everything better."
     },
     {
-      "q": "What do I do when I see you?",
-      "options": ["Smile too much", "Forget what I was saying", "Both, honestly"],
-      "reply": "Both. Every single time."
+      "q": "What happens to me when you text back?",
+      "options": ["You smile like a fool", "You read it 5 times", "You tell all your friends"],
+      "reply": "All three. My phone has seen things 📱"
     },
     {
-      "q": "How long have I been working up the courage to ask you something?",
-      "options": ["A few days", "A few weeks", "Too long"],
-      "reply": "Too long. So here it comes..."
+      "q": "Pick our first date, {name}:",
+      "options": ["Coffee and long talks ☕", "Street food walk 🌮", "Movie that we will not watch 😉"],
+      "reply": "Noted. I am already planning it."
+    },
+    {
+      "q": "Be honest, how cute am I?",
+      "options": ["Very cute", "Extremely cute", "Illegal levels of cute"],
+      "reply": "I knew it. You have great taste 😎"
+    },
+    {
+      "q": "Who will steal food from whose plate?",
+      "options": ["You will steal mine", "I will steal yours", "We share, but I pretend to be angry"],
+      "reply": "Food stealing is the real love language 🍟"
+    },
+    {
+      "q": "Last question, {name}: what have you noticed about me lately?",
+      "options": ["You stare at me a lot", "You get nervous near me", "You are trying to tell me something"],
+      "reply": "Okay okay, you caught me. So here it comes... 🥹"
     }
   ],
   "proposal": {
     "title": "Will you be my girlfriend?",
-    "sub": "You make my ordinary days feel special, and I would love to make yours special too.",
+    "sub": "I cannot promise a perfect life, but I promise endless chai, silly jokes, and someone who will always choose you. So, shall we?",
     "yes": "Yes 💖",
-    "noTexts": ["No", "Are you sure?", "Really?", "Think again 🥺", "Please?", "Last chance!", "Okay, just press Yes"],
-    "yesTitle": "She said YES! 🎉",
-    "yesMessage": "You just made me the happiest person in the world. Thank you for saying yes."
+    "noTexts": ["No", "Are you sure?", "Arre, think again 🥺", "My heart is breaking 💔", "I will buy you chocolates 🍫", "Pretty please?", "Okay, this button is broken. Press Yes 😜"],
+    "yesTitle": "YAYYY! 🎉",
+    "yesMessage": "{name}, you just made my whole year. Get ready for endless chai, silly jokes and a very, very happy me."
   }
 }
