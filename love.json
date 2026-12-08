@@ -10,9 +10,9 @@
       "reply": "Great choice. And you would be the extra masala that makes everything better."
     },
     {
-      "q": "What happens to me when you text back?",
-      "options": ["You smile like a fool", "You read it 5 times", "You tell all your friends"],
-      "reply": "All three. My phone has seen things 📱"
+      "q": "{name}, what was the first thing you noticed about me?",
+      "options": ["My smile", "My jokes", "My terrible dressing sense 😜"],
+      "reply": "Hmm, I will take it. I noticed your smile first, by the way 🙈"
     },
     {
       "q": "Pick our first date, {name}:",
@@ -30,17 +30,30 @@
       "reply": "Food stealing is the real love language 🍟"
     },
     {
-      "q": "Last question, {name}: what have you noticed about me lately?",
-      "options": ["You stare at me a lot", "You get nervous near me", "You are trying to tell me something"],
-      "reply": "Okay okay, you caught me. So here it comes... 🥹"
+      "q": "Last question, {name}: guess what I want to ask you?",
+      "options": ["Something sweet", "Something scary", "Something that will make me smile"],
+      "reply": "All three, actually. So here it comes... 🥹"
     }
   ],
   "proposal": {
     "title": "Will you be my girlfriend?",
     "sub": "I cannot promise a perfect life, but I promise endless chai, silly jokes, and someone who will always choose you. So, shall we?",
     "yes": "Yes 💖",
-    "noTexts": ["No", "Are you sure?", "Arre, think again 🥺", "My heart is breaking 💔", "I will buy you chocolates 🍫", "Pretty please?", "Okay, this button is broken. Press Yes 😜"],
-    "yesTitle": "YAYYY! 🎉",
-    "yesMessage": "{name}, you just made my whole year. Get ready for endless chai, silly jokes and a very, very happy me."
+    "noTexts": ["No", "Are you sure?", "Arre, think again 🥺", "My heart is breaking 💔", "I will buy you chocolates 🍫", "Pretty please?", "Okay, this button is broken. Press Yes 😜"]
+  },
+  "final": {
+    "title": "{name}, you said YES! 🥰",
+    "lines": [
+      "Okay, deep breath... I was way more nervous than I looked 😅",
+      "Thank you for saying yes. You just made my whole year.",
+      "Now, a few love coupons, valid forever, no expiry date 🎟️"
+    ],
+    "couponsTitle": "Tap each coupon to claim it 💌",
+    "coupons": [
+      { "front": "🤗 One long hug", "back": "Claimed! Delivery soon 😌" },
+      { "front": "☕ One chai date", "back": "Claimed! You pick the place." },
+      { "front": "😂 Unlimited bad jokes", "back": "Claimed! Sorry in advance." }
+    ],
+    "ending": "Now screenshot this and send it to me. I want proof that you are blushing 😏"
   }
 }
