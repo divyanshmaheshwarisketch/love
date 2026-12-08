@@ -50,8 +50,6 @@ function init(C) {
     $('hi').textContent = 'Hi ' + typed + ' 💌';
     $('pt').textContent = typed + ', ' + t.charAt(0).toLowerCase() + t.slice(1);
     $('ps').textContent = fill(C.proposal.sub);
-    $('yt').textContent = fill(C.proposal.yesTitle);
-    $('ym').textContent = fill(C.proposal.yesMessage);
     startCatch();
   }
   $('start').addEventListener('click', begin);
@@ -136,8 +134,64 @@ function init(C) {
   no.addEventListener('pointerdown', dodge);
   no.addEventListener('click', function (e) { e.preventDefault(); });
 
+  /* Stage 4: blushing finale */
+  function finale() {
+    var F = C.final;
+    var faces = ['😊', '🥰', '😳', '🥹'], fi = 0;
+    $('blush').textContent = faces[0];
+    setInterval(function () {
+      fi = (fi + 1) % faces.length;
+      $('blush').textContent = faces[fi];
+    }, 1400);
+
+    $('yt').textContent = fill(F.title);
+
+    var box = $('lines');
+    box.innerHTML = '';
+    F.lines.forEach(function (t, i) {
+      var p = document.createElement('p');
+      p.className = 'line';
+      p.textContent = fill(t);
+      box.appendChild(p);
+      setTimeout(function () { p.classList.add('in'); }, 600 + i * 1800);
+    });
+
+    var after = 600 + F.lines.length * 1800;
+    setTimeout(function () {
+      $('ctitle').textContent = fill(F.couponsTitle);
+      $('ctitle').classList.add('in');
+      var cbox = $('coupons');
+      cbox.innerHTML = '';
+      var claimed = 0;
+      F.coupons.forEach(function (c) {
+        var b = document.createElement('button');
+        b.className = 'coupon';
+        b.textContent = fill(c.front);
+        b.addEventListener('click', function () {
+          if (b.classList.contains('claimed')) return;
+          b.classList.add('claimed');
+          b.textContent = fill(c.back);
+          claimed++;
+          for (var k = 0; k < 8; k++) {
+            heart({ emoji: '💖', up: true, dur: 2.5 + Math.random() * 2, size: 24 + Math.random() * 20 });
+          }
+          if (claimed === F.coupons.length) {
+            setTimeout(function () {
+              $('end').textContent = fill(F.ending);
+              $('end').classList.add('in');
+              $('sig').classList.add('in');
+            }, 600);
+          }
+        });
+        cbox.appendChild(b);
+      });
+      cbox.classList.add('in');
+    }, after);
+  }
+
   yes.addEventListener('click', function () {
     show('s4');
+    finale();
     var party = ['💖', '🎉', '💕', '✨', '🌹', '💘'];
     for (var i = 0; i < 70; i++) {
       (function (i) {
