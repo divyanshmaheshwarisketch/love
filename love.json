@@ -1,0 +1,32 @@
+{
+  "herName": "Her Name",
+  "yourName": "Your Name",
+  "heartsToWin": 10,
+  "intro": "I made a tiny game just for you. It takes one minute. Ready?",
+  "catchTitle": "Catch 10 hearts",
+  "quiz": [
+    {
+      "q": "What is the best way to spend a day with me?",
+      "options": ["Long walk and chai", "Movie and snacks", "Doing nothing, just talking"],
+      "reply": "Perfect. I would pick all three."
+    },
+    {
+      "q": "What do I do when I see you?",
+      "options": ["Smile too much", "Forget what I was saying", "Both, honestly"],
+      "reply": "Both. Every single time."
+    },
+    {
+      "q": "How long have I been working up the courage to ask you something?",
+      "options": ["A few days", "A few weeks", "Too long"],
+      "reply": "Too long. So here it comes..."
+    }
+  ],
+  "proposal": {
+    "title": "Will you be my girlfriend?",
+    "sub": "You make my ordinary days feel special, and I would love to make yours special too.",
+    "yes": "Yes 💖",
+    "noTexts": ["No", "Are you sure?", "Really?", "Think again 🥺", "Please?", "Last chance!", "Okay, just press Yes"],
+    "yesTitle": "She said YES! 🎉",
+    "yesMessage": "You just made me the happiest person in the world. Thank you for saying yes."
+  }
+}

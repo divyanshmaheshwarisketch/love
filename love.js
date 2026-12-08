@@ -1,0 +1,131 @@
+fetch('love.json')
+  .then(function (r) { return r.json(); })
+  .then(init)
+  .catch(function () {
+    document.getElementById('intro').textContent =
+      'Could not load love.json. Open this with VS Code Live Server or upload it to a website.';
+  });
+
+function init(C) {
+  var $ = function (id) { return document.getElementById(id); };
+  var sky = $('sky'), spawner = null, score = 0, qi = 0;
+
+  $('hi').textContent = 'Hi ' + C.herName + ' 💌';
+  $('intro').textContent = C.intro;
+  $('ct').textContent = C.catchTitle;
+  $('pt').textContent = C.proposal.title;
+  $('ps').textContent = C.proposal.sub;
+  $('yes').textContent = C.proposal.yes;
+  $('no').textContent = C.proposal.noTexts[0];
+  $('yt').textContent = C.proposal.yesTitle;
+  $('ym').textContent = C.proposal.yesMessage;
+  $('sig').textContent = '— ' + C.yourName;
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
+    $(id).classList.add('on');
+  }
+
+  function heart(o) {
+    var h = document.createElement('div');
+    h.className = 'h' + (o.up ? ' up' : '') + (o.live ? ' live' : '');
+    h.textContent = o.emoji;
+    h.style.left = (Math.random() * 90) + 'vw';
+    h.style.fontSize = (o.size || 40) + 'px';
+    h.style.animationDuration = o.dur + 's';
+    h.addEventListener('animationend', function () { h.remove(); });
+    sky.appendChild(h);
+    return h;
+  }
+
+  /* Stage 1: catch hearts */
+  function startCatch() {
+    show('s1');
+    score = 0;
+    $('bar').style.width = '0';
+    $('count').textContent = '0 / ' + C.heartsToWin;
+    var set = ['❤️', '💖', '💗', '💘', '💕'];
+    spawner = setInterval(function () {
+      var h = heart({
+        emoji: set[Math.floor(Math.random() * set.length)],
+        live: true,
+        dur: 3.5 + Math.random() * 2.5,
+        size: 36 + Math.random() * 16
+      });
+      h.addEventListener('pointerdown', function () {
+        if (h.classList.contains('pop')) return;
+        h.classList.add('pop');
+        setTimeout(function () { h.remove(); }, 220);
+        score++;
+        $('bar').style.width = Math.min(100, score / C.heartsToWin * 100) + '%';
+        $('count').textContent = Math.min(score, C.heartsToWin) + ' / ' + C.heartsToWin;
+        if (score >= C.heartsToWin) {
+          clearInterval(spawner);
+          setTimeout(startQuiz, 500);
+        }
+      });
+    }, 650);
+  }
+
+  /* Stage 2: quiz */
+  function startQuiz() { qi = 0; showQ(); show('s2'); }
+
+  function showQ() {
+    var item = C.quiz[qi];
+    $('q').textContent = item.q;
+    $('reply').textContent = '';
+    $('next').style.display = 'none';
+    var box = $('opts');
+    box.innerHTML = '';
+    item.options.forEach(function (text) {
+      var b = document.createElement('button');
+      b.textContent = text;
+      b.addEventListener('click', function () {
+        box.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+        $('reply').textContent = item.reply;
+        $('next').textContent = qi === C.quiz.length - 1 ? 'Continue' : 'Next';
+        $('next').style.display = 'inline-block';
+      });
+      box.appendChild(b);
+    });
+  }
+
+  $('next').addEventListener('click', function () {
+    qi++;
+    if (qi < C.quiz.length) { showQ(); } else { show('s3'); }
+  });
+
+  /* Stage 3: proposal with a runaway No button */
+  var dodges = 0, yesScale = 1, no = $('no'), yes = $('yes');
+
+  function dodge(e) {
+    if (e) e.preventDefault();
+    dodges++;
+    no.textContent = C.proposal.noTexts[Math.min(dodges, C.proposal.noTexts.length - 1)];
+    yesScale = Math.min(1.8, yesScale + 0.12);
+    yes.style.transform = 'scale(' + yesScale + ')';
+    no.style.position = 'fixed';
+    var w = no.offsetWidth, hgt = no.offsetHeight;
+    no.style.left = Math.random() * (window.innerWidth - w - 20) + 10 + 'px';
+    no.style.top = Math.random() * (window.innerHeight - hgt - 20) + 10 + 'px';
+    no.style.zIndex = 5;
+  }
+
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('pointerdown', dodge);
+  no.addEventListener('click', function (e) { e.preventDefault(); });
+
+  yes.addEventListener('click', function () {
+    show('s4');
+    var party = ['💖', '🎉', '💕', '✨', '🌹', '💘'];
+    for (var i = 0; i < 70; i++) {
+      (function (i) {
+        setTimeout(function () {
+          heart({ emoji: party[i % party.length], up: true, dur: 3 + Math.random() * 3, size: 28 + Math.random() * 24 });
+        }, i * 60);
+      })(i);
+    }
+  });
+
+  $('start').addEventListener('click', startCatch);
+}
