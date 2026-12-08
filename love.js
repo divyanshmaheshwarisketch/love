@@ -54,8 +54,8 @@ function init(C) {
 
   var musicStarted = false;
 
-  function playMusic() {
-    if (musicStarted && !audio.paused) return;
+  function startMusic() {
+    if (musicStarted) return;
 
     audio.play()
       .then(function () {
@@ -70,17 +70,20 @@ function init(C) {
 
   // Start music on the first visitor interaction.
   // No need to enter a name first.
-  document.addEventListener('click', function () {
-    if (!musicStarted) {
-      playMusic();
+  document.addEventListener(
+    'pointerdown',
+    startMusic,
+    {
+      once: true,
+      capture: true
     }
-  }, { once: true });
+  );
 
-  document.addEventListener('keydown', function () {
-    if (!musicStarted) {
-      playMusic();
-    }
-  }, { once: true });
+  document.addEventListener(
+    'keydown',
+    startMusic,
+    { once: true }
+  );
 
   // Music button: Play / Pause
   $('music').hidden = false;
@@ -89,16 +92,20 @@ function init(C) {
   $('music').addEventListener('click', function (e) {
     e.stopPropagation();
 
+    if (!musicStarted) {
+      startMusic();
+      return;
+    }
+
     if (audio.paused) {
-      playMusic();
+      audio.play()
+        .then(function () {
+          $('music').textContent = '🔊';
+        });
     } else {
       audio.pause();
       $('music').textContent = '▶️';
     }
-  });
-
-  audio.addEventListener('ended', function () {
-    $('music').textContent = '▶️';
   });
 
   audio.addEventListener('error', function () {
