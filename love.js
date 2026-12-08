@@ -1,6 +1,9 @@
 
 fetch('love.json')
-  .then(function (r) { return r.json(); })
+  .then(function (r) {
+    if (!r.ok) throw new Error('Could not load love.json');
+    return r.json();
+  })
   .then(init)
   .catch(function () {
     document.getElementById('intro').textContent =
@@ -8,8 +11,14 @@ fetch('love.json')
   });
 
 function init(C) {
-  var $ = function (id) { return document.getElementById(id); };
-  var sky = $('sky'), spawner = null, score = 0, qi = 0;
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+
+  var sky = $('sky');
+  var spawner = null;
+  var score = 0;
+  var qi = 0;
   var herName = '';
 
   function fill(s) {
@@ -22,133 +31,84 @@ function init(C) {
   $('no').textContent = C.proposal.noTexts[0];
   $('sig').textContent = '— ' + C.yourName;
 
-  /* Background music */
-  var player = null;
-  var musicReady = false;
+  /* =========================
+     LOCAL AUDIO MUSIC
+     ========================= */
+
+  var audioFile =
+    (C.music && C.music.audioFile) || 'music.mp3';
+
+  var audio = new Audio(audioFile);
+
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = Math.min(
+    1,
+    Math.max(
+      0,
+      Number(C.music && C.music.volume != null
+        ? C.music.volume
+        : 100) / 100
+    )
+  );
+
   var musicStarted = false;
-  var userInteracted = false;
 
   function playMusic() {
-    if (player && musicReady) {
-      player.setVolume(Number(C.music.volume) || 100);
+    if (musicStarted && !audio.paused) return;
 
-      if (!musicStarted) {
-        player.seekTo(Number(C.music.start) || 10, true);
+    audio.play()
+      .then(function () {
         musicStarted = true;
-      }
-
-      player.playVideo();
-    }
-  }
-
-  function setupMusic() {
-    var M = C.music;
-
-    if (!M || !M.youtubeId) return;
-
-    // Create YouTube player
-    var holder = document.createElement('div');
-
-    holder.style.cssText =
-      'position:fixed;bottom:15px;right:15px;' +
-      'width:200px;height:200px;z-index:9999;' +
-      'background:#000;border-radius:12px;overflow:hidden;';
-
-    var inner = document.createElement('div');
-    inner.id = 'ytPlayer';
-
-    holder.appendChild(inner);
-    document.body.appendChild(holder);
-
-    $('music').hidden = false;
-    $('music').textContent = '▶️';
-
-    window.onYouTubeIframeAPIReady = function () {
-      player = new YT.Player('ytPlayer', {
-        width: '200',
-        height: '200',
-        videoId: M.youtubeId,
-
-        playerVars: {
-          controls: 1,
-          playsinline: 1,
-          start: Number(M.start) || 10,
-          loop: 1,
-          playlist: M.youtubeId
-        },
-
-        events: {
-          onReady: function (event) {
-            player = event.target;
-            musicReady = true;
-
-            player.setVolume(Number(M.volume) || 100);
-
-            $('music').textContent = '▶️';
-
-            // If visitor already interacted, try playing
-            if (userInteracted) {
-              playMusic();
-            }
-
-            console.log('YouTube player ready');
-          },
-
-          onStateChange: function (event) {
-            $('music').textContent =
-              event.data === 1 ? '🔊' : '▶️';
-          },
-
-          onAutoplayBlocked: function () {
-            $('music').textContent = '▶️';
-            console.log('Autoplay blocked. Click music button.');
-          },
-
-          onError: function (event) {
-            console.error('YouTube error:', event.data);
-            $('music').textContent = '⚠️';
-          }
-        }
+        $('music').textContent = '🔊';
+      })
+      .catch(function (error) {
+        console.log('Music playback blocked:', error);
+        $('music').textContent = '▶️';
       });
-    };
-
-    // Load YouTube API
-    if (!window.YT) {
-      var tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-
-      tag.onerror = function () {
-        console.error('YouTube API failed to load');
-      };
-
-      document.head.appendChild(tag);
-    }
-
-    // Start music on first visitor interaction
-    document.addEventListener('click', function () {
-      userInteracted = true;
-      playMusic();
-    }, { once: true });
-
-    // Music button
-    $('music').addEventListener('click', function (e) {
-      e.stopPropagation();
-
-      if (!player || !musicReady) {
-        userInteracted = true;
-        return;
-      }
-
-      if (player.getPlayerState() === 1) {
-        player.pauseVideo();
-      } else {
-        userInteracted = true;
-        playMusic();
-      }
-    });
   }
 
-  setupMusic();
+  // Start music on the first visitor interaction.
+  // No need to enter a name first.
+  document.addEventListener('click', function () {
+    if (!musicStarted) {
+      playMusic();
+    }
+  }, { once: true });
+
+  document.addEventListener('keydown', function () {
+    if (!musicStarted) {
+      playMusic();
+    }
+  }, { once: true });
+
+  // Music button: Play / Pause
+  $('music').hidden = false;
+  $('music').textContent = '▶️';
+
+  $('music').addEventListener('click', function (e) {
+    e.stopPropagation();
+
+    if (audio.paused) {
+      playMusic();
+    } else {
+      audio.pause();
+      $('music').textContent = '▶️';
+    }
+  });
+
+  audio.addEventListener('ended', function () {
+    $('music').textContent = '▶️';
+  });
+
+  audio.addEventListener('error', function () {
+    console.error('Could not load audio file:', audioFile);
+    $('music').textContent = '⚠️';
+  });
+
+  /* =========================
+     SCREEN NAVIGATION
+     ========================= */
 
   function show(id) {
     document.querySelectorAll('.screen').forEach(function (s) {
@@ -157,6 +117,10 @@ function init(C) {
 
     $(id).classList.add('on');
   }
+
+  /* =========================
+     HEART ANIMATION
+     ========================= */
 
   function heart(o) {
     var h = document.createElement('div');
@@ -178,7 +142,10 @@ function init(C) {
     return h;
   }
 
-  /* Stage 0: Name entry */
+  /* =========================
+     STAGE 0: NAME ENTRY
+     ========================= */
+
   function begin() {
     var input = $('nameInput');
     var typed = input.value.trim();
@@ -192,6 +159,7 @@ function init(C) {
     herName = typed;
 
     $('hi').textContent = 'Hi ' + typed + ' 💌';
+
     $('pt').textContent =
       typed + ', ' +
       C.proposal.title.charAt(0).toLowerCase() +
@@ -208,7 +176,10 @@ function init(C) {
     if (e.key === 'Enter') begin();
   });
 
-  /* Stage 1: Catch hearts */
+  /* =========================
+     STAGE 1: CATCH HEARTS
+     ========================= */
+
   function startCatch() {
     show('s1');
 
@@ -217,6 +188,8 @@ function init(C) {
     $('count').textContent = '0 / ' + C.heartsToWin;
 
     var set = ['❤️', '💖', '💗', '💘', '💕'];
+
+    if (spawner) clearInterval(spawner);
 
     spawner = setInterval(function () {
       var h = heart({
@@ -246,13 +219,17 @@ function init(C) {
 
         if (score >= C.heartsToWin) {
           clearInterval(spawner);
+          spawner = null;
           setTimeout(startQuiz, 500);
         }
       });
     }, 650);
   }
 
-  /* Stage 2: Quiz */
+  /* =========================
+     STAGE 2: QUIZ
+     ========================= */
+
   function startQuiz() {
     qi = 0;
     showQ();
@@ -269,10 +246,10 @@ function init(C) {
     var box = $('opts');
     box.innerHTML = '';
 
-    item.options.forEach(function (text) {
+    item.options.forEach(function (optionText) {
       var b = document.createElement('button');
 
-      b.textContent = fill(text);
+      b.textContent = fill(optionText);
 
       b.addEventListener('click', function () {
         box.querySelectorAll('button').forEach(function (x) {
@@ -301,7 +278,10 @@ function init(C) {
     }
   });
 
-  /* Stage 3: Proposal */
+  /* =========================
+     STAGE 3: PROPOSAL
+     ========================= */
+
   var dodges = 0;
   var yesScale = 1;
   var no = $('no');
@@ -341,7 +321,10 @@ function init(C) {
     e.preventDefault();
   });
 
-  /* Stage 4: Finale */
+  /* =========================
+     STAGE 4: FINALE
+     ========================= */
+
   function finale() {
     var F = C.final;
     var faces = ['😊', '🥰', '😳', '🥹'];
