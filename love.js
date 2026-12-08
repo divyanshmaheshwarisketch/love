@@ -19,6 +19,46 @@ function init(C) {
   $('no').textContent = C.proposal.noTexts[0];
   $('sig').textContent = '— ' + C.yourName;
 
+  /* Background music (YouTube) */
+  var player = null, wantPlay = false;
+  function playMusic() {
+    if (player && player.playVideo) { player.playVideo(); }
+  }
+  function setupMusic() {
+    var M = C.music;
+    if (!M || !M.youtubeId || M.youtubeId.indexOf('PASTE') === 0) return;
+    var holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-10px;top:-10px;width:1px;height:1px;opacity:0;pointer-events:none';
+    var inner = document.createElement('div');
+    inner.id = 'ytPlayer';
+    holder.appendChild(inner);
+    document.body.appendChild(holder);
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player('ytPlayer', {
+        width: '1', height: '1', videoId: M.youtubeId,
+        playerVars: { controls: 0, loop: 1, playlist: M.youtubeId, playsinline: 1, start: M.start || 0 },
+        events: {
+          onReady: function () {
+            player.setVolume(M.volume || 60);
+            if (wantPlay) { player.playVideo(); }
+          },
+          onStateChange: function (e) {
+            $('music').textContent = (e.data === 1) ? '🔊' : '🔇';
+          }
+        }
+      });
+    };
+    $('music').hidden = false;
+    $('music').addEventListener('click', function () {
+      if (!player || !player.getPlayerState) return;
+      if (player.getPlayerState() === 1) { player.pauseVideo(); } else { player.playVideo(); }
+    });
+  }
+  setupMusic();
+
   function show(id) {
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
     $(id).classList.add('on');
@@ -46,6 +86,8 @@ function init(C) {
       return;
     }
     herName = typed;
+    wantPlay = true;
+    playMusic();
     var t = C.proposal.title;
     $('hi').textContent = 'Hi ' + typed + ' 💌';
     $('pt').textContent = typed + ', ' + t.charAt(0).toLowerCase() + t.slice(1);
