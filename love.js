@@ -9,16 +9,14 @@ fetch('love.json')
 function init(C) {
   var $ = function (id) { return document.getElementById(id); };
   var sky = $('sky'), spawner = null, score = 0, qi = 0;
+  var herName = '';
 
-  $('hi').textContent = 'Hi ' + C.herName + ' 💌';
+  function fill(s) { return String(s).replace(/\{name\}/g, herName); }
+
   $('intro').textContent = C.intro;
   $('ct').textContent = C.catchTitle;
-  $('pt').textContent = C.proposal.title;
-  $('ps').textContent = C.proposal.sub;
   $('yes').textContent = C.proposal.yes;
   $('no').textContent = C.proposal.noTexts[0];
-  $('yt').textContent = C.proposal.yesTitle;
-  $('ym').textContent = C.proposal.yesMessage;
   $('sig').textContent = '— ' + C.yourName;
 
   function show(id) {
@@ -37,6 +35,29 @@ function init(C) {
     sky.appendChild(h);
     return h;
   }
+
+  /* Stage 0: she types her name */
+  function begin() {
+    var input = $('nameInput');
+    var typed = input.value.trim();
+    if (!typed) {
+      input.placeholder = 'Pehle naam likho 🙂';
+      input.focus();
+      return;
+    }
+    herName = typed;
+    var t = C.proposal.title;
+    $('hi').textContent = 'Hi ' + typed + ' 💌';
+    $('pt').textContent = typed + ', ' + t.charAt(0).toLowerCase() + t.slice(1);
+    $('ps').textContent = fill(C.proposal.sub);
+    $('yt').textContent = fill(C.proposal.yesTitle);
+    $('ym').textContent = fill(C.proposal.yesMessage);
+    startCatch();
+  }
+  $('start').addEventListener('click', begin);
+  $('nameInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') begin();
+  });
 
   /* Stage 1: catch hearts */
   function startCatch() {
@@ -72,17 +93,17 @@ function init(C) {
 
   function showQ() {
     var item = C.quiz[qi];
-    $('q').textContent = item.q;
+    $('q').textContent = fill(item.q);
     $('reply').textContent = '';
     $('next').style.display = 'none';
     var box = $('opts');
     box.innerHTML = '';
     item.options.forEach(function (text) {
       var b = document.createElement('button');
-      b.textContent = text;
+      b.textContent = fill(text);
       b.addEventListener('click', function () {
         box.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
-        $('reply').textContent = item.reply;
+        $('reply').textContent = fill(item.reply);
         $('next').textContent = qi === C.quiz.length - 1 ? 'Continue' : 'Next';
         $('next').style.display = 'inline-block';
       });
@@ -126,6 +147,4 @@ function init(C) {
       })(i);
     }
   });
-
-  $('start').addEventListener('click', startCatch);
 }
