@@ -1,42 +1,66 @@
+
 {
   "yourName": "Your Name",
-    
-"music": {
-  "audioFile": "music.mp3",
-  "volume": 100
-},
+  "music": {
+    "audioFile": "music.mp3",
+    "volume": 100
+  },
   "heartsToWin": 10,
   "intro": "I made a tiny game just for you. Thoda funny, thoda filmy, bas ek minute lagega. Pehle apna naam likho!",
   "catchTitle": "Catch 10 hearts to unlock a surprise 💘",
   "quiz": [
     {
       "q": "{name}, if I were a snack, which one would I be?",
-      "options": ["Maggi: simple but I love it", "Pani puri: a little crazy", "Chocolate: sweet, obviously 😏"],
+      "options": [
+        "Maggi: simple but I love it",
+        "Pani puri: a little crazy",
+        "Chocolate: sweet, obviously 😏"
+      ],
       "reply": "Great choice. And you would be the extra masala that makes everything better."
     },
     {
       "q": "{name}, what was the first thing you noticed about me?",
-      "options": ["My smile", "My jokes", "My terrible dressing sense 😜"],
+      "options": [
+        "My smile",
+        "My jokes",
+        "My terrible dressing sense 😜"
+      ],
       "reply": "Hmm, I will take it. I noticed your smile first, by the way 🙈"
     },
     {
       "q": "Pick our first date, {name}:",
-      "options": ["Coffee and long talks ☕", "Street food walk 🌮", "Movie that we will not watch 😉"],
+      "options": [
+        "Coffee and long talks ☕",
+        "Street food walk 🌮",
+        "Movie that we will not watch 😉"
+      ],
       "reply": "Noted. I am already planning it."
     },
     {
       "q": "Be honest, how cute am I?",
-      "options": ["Very cute", "Extremely cute", "Illegal levels of cute"],
+      "options": [
+        "Very cute",
+        "Extremely cute",
+        "Illegal levels of cute"
+      ],
       "reply": "I knew it. You have great taste 😎"
     },
     {
       "q": "Who will steal food from whose plate?",
-      "options": ["You will steal mine", "I will steal yours", "We share, but I pretend to be angry"],
+      "options": [
+        "You will steal mine",
+        "I will steal yours",
+        "We share, but I pretend to be angry"
+      ],
       "reply": "Food stealing is the real love language 🍟"
     },
     {
       "q": "Last question, {name}: guess what I want to ask you?",
-      "options": ["Something sweet", "Something scary", "Something that will make me smile"],
+      "options": [
+        "Something sweet",
+        "Something scary",
+        "Something that will make me smile"
+      ],
       "reply": "All three, actually. So here it comes... 🥹"
     }
   ],
@@ -44,7 +68,15 @@
     "title": "Will you be my girlfriend?",
     "sub": "I cannot promise a perfect life, but I promise endless chai, silly jokes, and someone who will always choose you. So, shall we?",
     "yes": "Yes 💖",
-    "noTexts": ["No", "Are you sure?", "Arre, think again 🥺", "My heart is breaking 💔", "I will buy you chocolates 🍫", "Pretty please?", "Okay, this button is broken. Press Yes 😜"]
+    "noTexts": [
+      "No",
+      "Are you sure?",
+      "Arre, think again 🥺",
+      "My heart is breaking 💔",
+      "I will buy you chocolates 🍫",
+      "Pretty please?",
+      "Okay, this button is broken. Press Yes 😜"
+    ]
   },
   "final": {
     "title": "{name}, you said YES! 🥰",
@@ -55,9 +87,18 @@
     ],
     "couponsTitle": "Tap each coupon to claim it 💌",
     "coupons": [
-      { "front": "🤗 One long hug", "back": "Claimed! Delivery soon 😌" },
-      { "front": "☕ One chai date", "back": "Claimed! You pick the place." },
-      { "front": "😂 Unlimited bad jokes", "back": "Claimed! Sorry in advance." }
+      {
+        "front": "🤗 One long hug",
+        "back": "Claimed! Delivery soon 😌"
+      },
+      {
+        "front": "☕ One chai date",
+        "back": "Claimed! You pick the place."
+      },
+      {
+        "front": "😂 Unlimited bad jokes",
+        "back": "Claimed! Sorry in advance."
+      }
     ],
     "ending": "Now screenshot this and send it to me. I want proof that you are blushing 😏"
   }
