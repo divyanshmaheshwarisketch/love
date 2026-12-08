@@ -2,11 +2,9 @@
   "yourName": "Your Name",
     
 "music": {
-  "youtubeId": "j18MRhEfmPk",
-  "start": 10,
+  "audioFile": "music.mp3",
   "volume": 100
 },
-
   "heartsToWin": 10,
   "intro": "I made a tiny game just for you. Thoda funny, thoda filmy, bas ek minute lagega. Pehle apna naam likho!",
   "catchTitle": "Catch 10 hearts to unlock a surprise 💘",
