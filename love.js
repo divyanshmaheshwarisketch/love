@@ -20,44 +20,107 @@ function init(C) {
   $('sig').textContent = '— ' + C.yourName;
 
   /* Background music (YouTube) */
-  var player = null, wantPlay = false;
+  
+  /* Background music (YouTube) */
+  var player = null;
+  var musicReady = false;
+
   function playMusic() {
-    if (player && player.playVideo) { player.playVideo(); }
+    if (player && musicReady) {
+      player.playVideo();
+    }
   }
+
   function setupMusic() {
     var M = C.music;
-    if (!M || !M.youtubeId || M.youtubeId.indexOf('PASTE') === 0) return;
+
+    if (!M || !M.youtubeId) return;
+
+    // Create a visible YouTube player (minimum 200 x 200)
     var holder = document.createElement('div');
-    holder.style.cssText = 'position:fixed;left:-10px;top:-10px;width:1px;height:1px;opacity:0;pointer-events:none';
+    holder.id = 'youtubeMusicBox';
+
+    holder.style.cssText =
+      'position:fixed;bottom:15px;right:15px;' +
+      'width:200px;height:200px;z-index:9999;' +
+      'background:#000;border-radius:12px;overflow:hidden;';
+
     var inner = document.createElement('div');
     inner.id = 'ytPlayer';
     holder.appendChild(inner);
     document.body.appendChild(holder);
-    var tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
+
+    $('music').hidden = false;
+    $('music').textContent = '▶️';
+
+    // Load YouTube API
     window.onYouTubeIframeAPIReady = function () {
       player = new YT.Player('ytPlayer', {
-        width: '1', height: '1', videoId: M.youtubeId,
-        playerVars: { controls: 0, loop: 1, playlist: M.youtubeId, playsinline: 1, start: M.start || 0 },
+        width: '200',
+        height: '200',
+        videoId: M.youtubeId,
+
+        playerVars: {
+          controls: 1,
+          playsinline: 1,
+          start: Number(M.start) || 0,
+          loop: 1,
+          playlist: M.youtubeId
+        },
+
         events: {
-          onReady: function () {
-            player.setVolume(M.volume || 60);
-            if (wantPlay) { player.playVideo(); }
+          onReady: function (event) {
+            player = event.target;
+            musicReady = true;
+            player.setVolume(Number(M.volume) || 60);
+
+            $('music').textContent = '▶️';
+
+            console.log('YouTube music player ready!');
           },
-          onStateChange: function (e) {
-            $('music').textContent = (e.data === 1) ? '🔊' : '🔇';
+
+          onStateChange: function (event) {
+            $('music').textContent =
+              event.data === 1 ? '🔊' : '▶️';
+          },
+
+          onAutoplayBlocked: function () {
+            $('music').textContent = '▶️';
+            console.log('Autoplay blocked. Click Play Music.');
+          },
+
+          onError: function (event) {
+            console.error('YouTube Player Error:', event.data);
+            $('music').textContent = '⚠️';
           }
         }
       });
     };
-    $('music').hidden = false;
+
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.onerror = function () {
+      console.error('Could not load YouTube API');
+    };
+    document.head.appendChild(tag);
+
+    // Music button
     $('music').addEventListener('click', function () {
-      if (!player || !player.getPlayerState) return;
-      if (player.getPlayerState() === 1) { player.pauseVideo(); } else { player.playVideo(); }
+      if (!player || !musicReady) {
+        $('music').textContent = '⏳';
+        return;
+      }
+
+      if (player.getPlayerState() === 1) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
     });
   }
+
   setupMusic();
+
 
   function show(id) {
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
